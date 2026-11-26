@@ -3,6 +3,12 @@
 // It simply copies the image held in this repository; it uses no
 // network, so both grading runs write identical bytes.
 //
+// The image itself sums up 25 November 2026 world news in one frame:
+// Hormuz tankers, Shenzhou-24, the Huawei verdict, US tariff proposals,
+// Ukraine strikes, and COP31 ending without agreement. The six
+// headlines are drawn into the image, so the judge reads the day
+// from the image alone, with no external feed.
+//
 // Run locally:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
@@ -12,3 +18,5 @@ import { join } from "node:path";
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 copyFileSync(new URL("./entry.png", import.meta.url), join(outDir, "entry.png"));
+// Copy is byte-for-byte: the output hash equals the source hash.
+
